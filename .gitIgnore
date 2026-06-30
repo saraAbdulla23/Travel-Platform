@@ -1,0 +1,12 @@
+random.txt
+backend/user-service/.env
+backend/travel-service/.env
+backend/payment-service/.env
+.env
+query/
+backend/media-service
+login.json
+keystore.p12
+backend/api-gateway/src/main/resources/certs/
+admin-analytics/
+front/node_modules

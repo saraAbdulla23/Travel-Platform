@@ -1,0 +1,41 @@
+.manage-bookings {
+    padding: 20px;
+  }
+  
+  .booking-card {
+    background: #f9fafb;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+  
+  .booking-header {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .cancel-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+  
+  .feedback-box {
+    margin-top: 10px;
+  }
+  
+  textarea {
+    width: 100%;
+    height: 60px;
+  }
+  
+  .feedback-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 8px;
+    margin-top: 5px;
+  }

@@ -1,0 +1,53 @@
+<div class="page-wrapper">
+  <h1 class="app-title">Lets-Travel</h1>
+
+  <div class="auth-container">
+    <!-- Login form -->
+    <form *ngIf="!otpRequired" [formGroup]="form" (ngSubmit)="submitLogin()">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="Email" />
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Valid email is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Password" />
+        <mat-icon matSuffix>lock</mat-icon>
+        <mat-error *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Password is required
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button [disabled]="form.invalid || loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button mat-stroked-button type="button" (click)="goToRegister()">
+        Register
+      </button>
+    </form>
+
+    <!-- OTP form -->
+    <form *ngIf="otpRequired" [formGroup]="otpForm" (ngSubmit)="submitOtp()">
+      <mat-form-field appearance="outline">
+        <mat-label>Enter OTP</mat-label>
+        <input matInput formControlName="otp" placeholder="6-digit code" />
+        <mat-error *ngIf="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched">
+          Valid 6-digit OTP is required
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button [disabled]="otpForm.invalid || loading">
+        {{ loading ? 'Verifying...' : 'Verify OTP' }}
+      </button>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </form>
+  </div>
+</div>

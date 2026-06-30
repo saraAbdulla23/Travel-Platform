@@ -1,0 +1,18 @@
+package com.booking_service;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+
+@SpringBootTest(classes = BookingServiceApplication.class)
+@ActiveProfiles("test")
+
+class BookingServiceApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+}

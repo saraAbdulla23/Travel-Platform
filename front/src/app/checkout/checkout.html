@@ -1,0 +1,68 @@
+<div class="checkout-container" *ngIf="travel as t">
+
+  <div class="card">
+
+    <!-- 💳 HEADER INSIDE CARD -->
+    <div class="checkout-header">
+      🧾 Checkout
+    </div>
+
+    <div class="trip-title">
+      🌍 {{ t.destinations?.length ? t.destinations.join(', ') : 'Unknown Destination' }}
+    </div>
+
+    <div class="info-grid">
+
+      <p><strong>📍 Location:</strong> {{ t.location || 'N/A' }}</p>
+      <p><strong>🏨 Accommodation:</strong> {{ t.accommodation || 'N/A' }}</p>
+      <p><strong>🚗 Transportation:</strong> {{ t.transportation || 'N/A' }}</p>
+      <p><strong>🎯 Activities:</strong> {{ t.activities?.length ? t.activities.join(', ') : 'Not specified' }}</p>
+
+      <p><strong>📅 Duration:</strong> {{ t.duration ?? 0 }} days</p>
+      <p><strong>🪑 Seats:</strong> {{ t.capacity ?? 0 }}</p>
+
+    </div>
+
+    <hr>
+
+    <div class="total">
+      💰 Total: <span>{{ t.price ?? 0 }} BHD</span>
+    </div>
+
+    <!-- 💳 REAL PAYMENT BUTTONS -->
+    <div class="payment-buttons">
+
+      <!-- PAYPAL -->
+      <button class="paypal-btn"
+              (click)="payNow('PAYPAL')"
+              [disabled]="loading || (t.capacity ?? 0) <= 0">
+
+        <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png" />
+        <span>{{ loading ? 'Redirecting...' : 'Pay with PayPal' }}</span>
+
+      </button>
+
+      <!-- STRIPE -->
+      <button class="stripe-btn"
+              (click)="payNow('STRIPE')"
+              [disabled]="loading || (t.capacity ?? 0) <= 0">
+
+        <span class="stripe-logo">S</span>
+        <span>{{ loading ? 'Redirecting...' : 'Pay with Stripe' }}</span>
+
+      </button>
+
+    </div>
+
+    <p *ngIf="(t.capacity ?? 0) <= 0" class="warning">
+      ⚠️ No seats available
+    </p>
+
+  </div>
+
+</div>
+
+<!-- LOADING -->
+<div *ngIf="!travel && !loading" class="loading">
+  Loading travel details...
+</div>

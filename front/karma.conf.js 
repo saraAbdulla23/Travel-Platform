@@ -1,0 +1,94 @@
+// karma.conf.js
+module.exports = function (config) {
+  const path = require('path');
+  const fs = require('fs');
+
+  // Ensure test-results folder exists
+  const testResultsDir = path.join(__dirname, 'test-results');
+  if (!fs.existsSync(testResultsDir)) {
+    fs.mkdirSync(testResultsDir, { recursive: true });
+  }
+
+  config.set({
+    // Base path that will be used to resolve all patterns (eg. files, exclude)
+    basePath: '',
+
+    // Frameworks to use
+    frameworks: ['jasmine', '@angular-devkit/build-angular'],
+
+    // Plugins
+    plugins: [
+      require('karma-jasmine'),
+      require('karma-chrome-launcher'),
+      require('karma-junit-reporter'),
+      require('karma-coverage'),
+      require('@angular-devkit/build-angular/plugins/karma')
+    ],
+
+    // Client configuration
+    client: {
+      clearContext: false // leave Jasmine Spec Runner output visible in browser
+    },
+
+    // Test results reporters
+    reporters: ['progress', 'junit', 'coverage'],
+
+    // JUnit reporter config
+    junitReporter: {
+      outputDir: 'test-results', // relative to front/
+      outputFile: 'frontend-results.xml',
+      useBrowserName: false,     // do not append browser name to report
+      suite: '',                 // optional suite name
+      nameFormatter: undefined,  // default
+      classNameFormatter: undefined // default
+    },
+
+    // Code coverage config
+    coverageReporter: {
+      dir: path.join(__dirname, 'coverage'),
+      subdir: '.',
+      reporters: [
+        { type: 'html' },
+        { type: 'text-summary' }
+      ]
+    },
+
+    // Web server port
+    port: 9876,
+
+    // Enable / disable colors in the output
+    colors: true,
+
+    // Logging level
+    logLevel: config.LOG_INFO,
+
+    // Enable / disable watching file and executing tests whenever any file changes
+    autoWatch: false,
+
+    // Start these browsers
+    browsers: ['ChromeHeadlessCI'],
+
+    // Custom launcher for CI
+    customLaunchers: {
+      ChromeHeadlessCI: {
+        base: 'ChromeHeadless',
+        flags: [
+          '--no-sandbox',        // required for most CI systems
+          '--disable-gpu',
+          '--disable-translate',
+          '--disable-extensions',
+          '--remote-debugging-port=9222',
+        ]
+      }
+    },
+
+    // Continuous Integration mode
+    singleRun: true,
+
+    // Restart tests on file change
+    restartOnFileChange: false,
+
+    // Increase timeout for CI environments
+    browserNoActivityTimeout: 120000
+  });
+};

@@ -1,0 +1,65 @@
+<div class="manage-bookings">
+
+    <h2>🧳 My Bookings</h2>
+  
+    <p *ngIf="loading">Loading bookings...</p>
+  
+    <div *ngFor="let b of bookings" class="booking-card">
+  
+      <!-- HEADER -->
+      <div class="booking-header">
+        ✈️ {{ b.destination }}
+      </div>
+  
+      <p><b>Status:</b> {{ b.status }}</p>
+      <p><b>Price:</b> {{ b.price }} BHD</p>
+  
+      <hr>
+  
+      <!-- CANCEL -->
+      <button class="cancel-btn"
+              (click)="cancel(b.id)">
+        ❌ Cancel Booking
+      </button>
+  
+      <hr>
+  
+      <!-- FEEDBACK -->
+      <div class="feedback-box"
+           *ngIf="canGiveFeedback(b.status)">
+  
+        <h4>⭐ Leave Feedback</h4>
+  
+        <label>Rating:</label>
+        <select [(ngModel)]="ratings[b.id]">
+          <option [ngValue]="1">1</option>
+          <option [ngValue]="2">2</option>
+          <option [ngValue]="3">3</option>
+          <option [ngValue]="4">4</option>
+          <option [ngValue]="5">5</option>
+        </select>
+  
+        <br><br>
+  
+        <textarea
+          placeholder="Write your comment..."
+          [(ngModel)]="comments[b.id]">
+        </textarea>
+  
+        <br>
+  
+        <button class="feedback-btn"
+                (click)="sendFeedback(b)">
+          Submit Feedback
+        </button>
+  
+      </div>
+  
+      <!-- BLOCKED -->
+      <p *ngIf="!canGiveFeedback(b.status)" class="warning">
+        Feedback is disabled
+      </p>
+  
+    </div>
+  
+  </div>

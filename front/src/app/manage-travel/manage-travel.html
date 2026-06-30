@@ -1,0 +1,154 @@
+<div class="admin-travels">
+
+  <h2>✈️ Travel Management</h2>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Loading travels...
+  </div>
+
+  <!-- TABLE -->
+  <div class="travels-table" *ngIf="!loading && travels.length > 0">
+
+    <table class="simple-table">
+
+      <thead>
+        <tr>
+          <th>Start</th>
+          <th>End</th>
+          <th>Days</th>
+          <th>Location</th>
+          <th>Price</th>
+          <th>Capacity</th>
+          <th>Accommodation</th>
+          <th>Transport</th>
+          <th>Destinations</th>
+          <th>Activities</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let travel of travels">
+
+          <td>{{ travel.startDate }}</td>
+          <td>{{ travel.endDate }}</td>
+          <td>{{ travel.duration }}</td>
+
+          <td>{{ travel.location }}</td>
+          <td>{{ travel.price }}</td>
+          <td>{{ travel.capacity }}</td>
+
+          <td>{{ travel.accommodation }}</td>
+          <td>{{ travel.transportation }}</td>
+
+          <td>
+            {{ travel.destinations?.length ? travel.destinations.join(', ') : '-' }}
+          </td>
+
+          <td>
+            {{ travel.activities?.length ? travel.activities.join(', ') : '-' }}
+          </td>
+
+          <td class="actions">
+
+            <button mat-raised-button color="primary"
+                    (click)="selectTravel(travel)">
+              Edit
+            </button>
+
+            <button mat-raised-button color="warn"
+                    (click)="deleteTravel(travel)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+  </div>
+
+  <div *ngIf="!loading && travels.length === 0">
+    No travels found.
+  </div>
+
+  <!-- FORM -->
+  <mat-card class="travel-form">
+
+    <h3>
+      {{ selectedTravel ? '✏️ Edit Travel' : '➕ Create Travel' }}
+    </h3>
+
+    <form [formGroup]="form" (ngSubmit)="saveTravel()">
+
+      <mat-form-field class="full-width">
+        <mat-label>Start Date</mat-label>
+        <input matInput type="date" formControlName="startDate">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>End Date</mat-label>
+        <input matInput type="date" formControlName="endDate">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Capacity</mat-label>
+        <input matInput type="number" formControlName="capacity">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Accommodation</mat-label>
+        <input matInput formControlName="accommodation">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Transportation</mat-label>
+        <input matInput formControlName="transportation">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Destinations (comma separated)</mat-label>
+        <input matInput formControlName="destinations">
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Activities (comma separated)</mat-label>
+        <input matInput formControlName="activities">
+      </mat-form-field>
+
+      <div class="form-actions">
+
+        <button mat-raised-button color="primary" type="submit">
+          {{ selectedTravel ? 'Update' : 'Create' }}
+        </button>
+
+        <button mat-button type="button" (click)="clearSelection()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>

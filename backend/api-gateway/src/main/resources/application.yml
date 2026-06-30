@@ -1,0 +1,161 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: api-gateway
+
+  main:
+    web-application-type: reactive
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - http://localhost:4200
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+            allowCredentials: true
+
+      routes:
+        # =========================
+        # USER SERVICE – AUTH (PUBLIC)
+        # =========================
+        - id: user-service-auth
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/auth, /auth/**
+
+        # =========================
+        # USER SERVICE – USERS API
+        # =========================
+        - id: user-service-users
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users, /api/users/**
+          filters:
+            - RewritePath=/api/users(?<remaining>/?.*), /users${remaining}
+
+        # =========================
+        # USER SERVICE – USER PROFILE
+        # =========================
+        - id: user-service-user
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/user, /api/user/**
+          filters:
+            - RewritePath=/api/user(?<remaining>/?.*), /users${remaining}
+
+        # =========================
+        # USER SERVICE – DASHBOARD
+        # =========================
+        - id: user-service-dashboard
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/dashboard, /api/dashboard/**
+          filters:
+            - RewritePath=/api/dashboard(?<remaining>/?.*), /dashboard${remaining}
+
+        # =========================
+        # TRAVEL SERVICE
+        # =========================
+        - id: travel-service
+          uri: lb://TRAVEL-SERVICE
+          predicates:
+            - Path=/api/travels/**
+
+        # =========================
+        # PAYMENT SERVICE
+        # =========================
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payment-methods/**
+
+        # =========================
+        # PAYMENT SERVICE (For Payments Routes)
+        # =========================
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payments/**
+
+        # =========================
+        # PAYMENT SERVICE (For PayPal Routes)
+        # =========================
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/paypal/**
+
+        # =========================
+        # PAYMENT SERVICE (For Stripe Routes)
+        # =========================
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/stripe/**
+
+        # =========================
+        # RECOMMENDATION SERVICE
+        # =========================/api/recommendations
+        - id: recommendation-service
+          uri: lb://RECOMMENDATION-SERVICE
+          predicates:
+            - Path=/api/recommendations/**
+
+        # =========================
+        # BOOKING SERVICE
+        # =========================
+        - id: booking-service
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/bookings/**
+
+        # =========================
+        # REPORT SERVICE
+        # =========================
+        - id: report-service
+          uri: lb://REPORT-SERVICE
+          predicates:
+            - Path=/api/reports/**   # The reports path that the API Gateway will route
+          #filters:
+            #- RewritePath=/api/reports(?<remaining>/?.*), /reports${remaining}   # Rewriting path if necessary
+
+        # =========================
+        # FEEDBACK SERVICE
+        # =========================
+        - id: feedback-service
+          uri: lb://FEEDBACK-SERVICE
+          predicates:
+            - Path=/api/feedbacks/**
+
+        # =========================
+        # ADMIN ANALYTICS
+        # =========================
+        - id: admin-analytics
+          uri: lb://ADMIN-ANALYTICS
+          predicates:
+            - Path=/api/admin/analytics/**
+
+jwt:
+  secret: KfTpBkd4/IZ8utP7ia3aZ8z7AM92lQmYJvgqxOGNR5o=
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

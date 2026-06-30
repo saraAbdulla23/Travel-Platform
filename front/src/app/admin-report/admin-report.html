@@ -1,0 +1,97 @@
+<div class="admin-reports">
+
+    <h2>🚨 Report Moderation Panel</h2>
+  
+    <!-- FILTERS -->
+    <div class="filters">
+  
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="statusFilter" (selectionChange)="applyFilters()">
+          <mat-option value="">All</mat-option>
+          <mat-option value="OPEN">OPEN</mat-option>
+          <mat-option value="IN_PROGRESS">IN_PROGRESS</mat-option>
+          <mat-option value="RESOLVED">RESOLVED</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Type</mat-label>
+      
+        <mat-select [(ngModel)]="typeFilter" (selectionChange)="applyFilters()">
+          <mat-option value="">All</mat-option>
+      
+          <!-- ✅ dynamic options -->
+          <mat-option *ngFor="let t of availableTypes" [value]="t">
+            {{ t }}
+          </mat-option>
+      
+        </mat-select>
+      </mat-form-field>
+  
+      <button mat-raised-button color="primary" (click)="applyFilters()">
+        Apply
+      </button>
+  
+    </div>
+  
+    <!-- LOADING -->
+    <p *ngIf="loading">Loading reports...</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  
+    <!-- REPORT LIST -->
+    <mat-card *ngFor="let r of filteredReports" class="report-card">
+  
+      <h3>{{ r.title }}</h3>
+  
+      <p>{{ r.description }}</p>
+  
+      <p><strong>Type:</strong> {{ r.reportType }}</p>
+      <p><strong>Status:</strong> {{ r.status }}</p>
+  
+      <p><strong>Reporter:</strong> {{ r.reporterId }}</p>
+  
+      <p *ngIf="r.reportedUserId">
+        <strong>Reported User:</strong> {{ r.reportedUserId }}
+      </p>
+  
+      <p *ngIf="r.travelContentId">
+        <strong>Travel ID:</strong> {{ r.travelContentId }}
+      </p>
+  
+      <p><strong>Assigned:</strong> {{ r.assignedUserId || 'Unassigned' }}</p>
+  
+      <hr>
+  
+      <!-- STATUS UPDATE -->
+      <mat-form-field>
+        <mat-label>Change Status</mat-label>
+        <mat-select [(ngModel)]="selectedStatus[r.id!]">
+          <mat-option value="OPEN">OPEN</mat-option>
+          <mat-option value="IN_PROGRESS">IN_PROGRESS</mat-option>
+          <mat-option value="RESOLVED">RESOLVED</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <button mat-button color="primary" (click)="updateStatus(r)">
+        Update Status
+      </button>
+  
+      <!-- ASSIGN USER -->
+      <mat-form-field>
+        <mat-label>Assign User ID</mat-label>
+        <input matInput type="number" [(ngModel)]="assignedUser[r.id!]">
+      </mat-form-field>
+  
+      <button mat-button color="accent" (click)="assignUser(r)">
+        Assign
+      </button>
+  
+      <!-- DELETE -->
+      <button mat-raised-button color="warn" (click)="deleteReport(r)">
+        Delete
+      </button>
+  
+    </mat-card>
+  
+  </div>

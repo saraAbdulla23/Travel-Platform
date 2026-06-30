@@ -1,0 +1,95 @@
+$primary-color: #7b1fa2; // deep purple
+$accent-color: #f06292; // pink
+$secondary-bg: #f3e5f5; // light purple background
+$card-bg: #ffffff;
+$card-shadow: rgba(0, 0, 0, 0.15);
+$card-hover-shadow: rgba(0, 0, 0, 0.3);
+$card-radius: 12px;
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: $secondary-bg;
+  margin: 0;
+  padding: 16px;
+}
+
+.travel-cards-wrapper {
+  display: flex;
+  justify-content: center; /* center the whole grid */
+  width: 100%;
+}
+
+.travel-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px; /* max width of the content */
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.travel-card {
+  background-color: $card-bg;
+  border-radius: $card-radius;
+  box-shadow: 0 4px 8px $card-shadow;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  width: 100%;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px $card-hover-shadow;
+  }
+
+  mat-card-header {
+    background: linear-gradient(45deg, $primary-color, $accent-color);
+    color: white;
+    border-top-left-radius: $card-radius;
+    border-top-right-radius: $card-radius;
+  }
+
+  mat-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  mat-card-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  mat-card-content {
+    padding: 16px;
+
+    p {
+      margin: 8px 0;
+      font-size: 0.95rem;
+
+      strong {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+/* Loading and Error */
+.error {
+  color: $accent-color;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 16px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .travel-cards {
+    gap: 16px;
+  }
+}

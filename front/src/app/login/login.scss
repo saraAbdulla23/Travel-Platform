@@ -1,0 +1,87 @@
+/* Wrapper */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #6a11cb 0%, #ff4ecd 100%);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Title ABOVE card (fixed visibility) */
+.app-title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+
+  color: #ffffff; /* FIX: solid color instead of gradient */
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* adds pop */
+
+  letter-spacing: 1px;
+}
+
+/* Card */
+.auth-container {
+  background: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 400px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Buttons */
+button[mat-raised-button],
+button[mat-stroked-button] {
+  width: 100%;
+  height: 46px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* Gradient primary button */
+button[mat-raised-button] {
+  background: linear-gradient(90deg, #6a11cb, #ff4ecd);
+  color: white;
+  box-shadow: 0 6px 18px rgba(106, 17, 203, 0.4);
+}
+
+/* Outline button */
+button[mat-stroked-button] {
+  border: 2px solid #ff4ecd;
+  color: #ff4ecd;
+}
+
+/* Error */
+.error-message {
+  text-align: center;
+  color: #d32f2f;
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 2.2rem;
+  }
+
+  .auth-container {
+    margin: 1rem;
+    padding: 2rem 1.5rem;
+  }
+}

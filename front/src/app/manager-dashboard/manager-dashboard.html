@@ -1,0 +1,71 @@
+<div class="dashboard" *ngIf="!loading">
+
+    <!-- ================= OVERVIEW ================= -->
+    <div class="overview">
+  
+      <div class="card highlight">
+        <h3>Total Income</h3>
+        <p>${{ dashboard.totalIncome | number:'1.0-0' }}</p>
+      </div>
+  
+      <div class="card">
+        <h3>Total Trips</h3>
+        <p>{{ dashboard.totalTravels }}</p>
+      </div>
+  
+      <div class="card">
+        <h3>Total Travelers</h3>
+        <p>{{ dashboard.totalTravelers }}</p>
+      </div>
+  
+    </div>
+  
+    <!-- ================= PERFORMANCE ================= -->
+    <div class="section">
+  
+      <h2>✈️ Travel Performance Overview</h2>
+  
+      <table>
+  
+        <thead>
+          <tr>
+            <th>Destination</th>
+            <th>Income</th>
+            <th>Travelers</th>
+            <th>Performance</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+  
+          <tr *ngFor="let t of trips">
+  
+            <td class="trip-name">{{ t.name }}</td>
+  
+            <td class="income">
+              ${{ t.income | number:'1.0-0' }}
+            </td>
+  
+            <td>{{ t.travelers }}</td>
+  
+            <td>
+              <span class="badge"
+                    [ngClass]="t.income > 5000 ? 'good' : 'bad'">
+                {{ t.income > 5000 ? 'High Performance' : 'Low Performance' }}
+              </span>
+            </td>
+  
+          </tr>
+  
+        </tbody>
+  
+      </table>
+  
+    </div>
+  
+  </div>
+  
+  <!-- ================= LOADING ================= -->
+  <div *ngIf="loading" class="loading">
+    Loading dashboard...
+  </div>

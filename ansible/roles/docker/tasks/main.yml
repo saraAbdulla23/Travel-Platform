@@ -1,0 +1,24 @@
+- name: Install required packages
+  apt:
+    name: ["apt-transport-https", "ca-certificates", "curl", "software-properties-common"]
+    state: present
+    update_cache: yes
+
+- name: Add Docker GPG key
+  apt_key:
+    url: https://download.docker.com/linux/ubuntu/gpg
+
+- name: Add Docker repo
+  apt_repository:
+    repo: deb https://download.docker.com/linux/ubuntu focal stable
+
+- name: Install Docker
+  apt:
+    name: docker-ce
+    state: latest
+
+- name: Start Docker
+  service:
+    name: docker
+    state: started
+    enabled: yes

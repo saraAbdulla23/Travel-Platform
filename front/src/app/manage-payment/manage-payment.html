@@ -1,0 +1,87 @@
+<div class="manage-payments">
+  <h2>Payment Methods Management</h2>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <!-- TABLE -->
+  <div class="payments-table" *ngIf="paymentMethods.length">
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>Method Type</th>
+          <th>Provider</th>
+          <th>Default</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let pm of paymentMethods">
+          <td>{{ pm.methodType }}</td>
+          <td>{{ pm.provider }}</td>
+          <td>
+            <span [style.color]="pm.isDefault ? 'green' : 'gray'">
+              {{ pm.isDefault ? 'Yes' : 'No' }}
+            </span>
+          </td>
+
+          <td>
+            <button mat-raised-button color="primary" (click)="selectPayment(pm)">
+              Edit
+            </button>
+            <button mat-raised-button color="warn" (click)="deletePayment(pm)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FORM -->
+  <mat-card class="payment-form">
+    <h3>{{ selectedPayment ? 'Edit Payment Method' : 'Add Payment Method' }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="savePayment()">
+
+      <!-- METHOD TYPE -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Method Type</mat-label>
+        <input matInput formControlName="methodType" />
+        <mat-error *ngIf="form.get('methodType')?.hasError('required')">
+          Method Type is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- PROVIDER -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Provider</mat-label>
+        <input matInput formControlName="provider" />
+        <mat-error *ngIf="form.get('provider')?.hasError('required')">
+          Provider is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- IS DEFAULT -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Default</mat-label>
+        <mat-select formControlName="isDefault">
+          <mat-option [value]="true">Yes</mat-option>
+          <mat-option [value]="false">No</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- BUTTONS -->
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit">
+          {{ selectedPayment ? 'Update' : 'Create' }}
+        </button>
+
+        <button mat-button type="button" (click)="clearSelection()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </mat-card>
+</div>

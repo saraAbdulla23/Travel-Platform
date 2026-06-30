@@ -1,0 +1,160 @@
+.checkout-container {
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(135deg, #f5f7fb, #f3e8ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* ================= CARD ================= */
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+    border: 1px solid rgba(106, 27, 154, 0.15);
+  }
+  
+  /* ================= HEADER INSIDE CARD ================= */
+  .checkout-header {
+    font-size: 22px;
+    font-weight: 700;
+    color: #6a1b9a;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  /* ================= TITLE ================= */
+  .trip-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #7b1fa2;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  /* ================= INFO GRID ================= */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  
+    p {
+      font-size: 14px;
+      color: #444;
+      margin: 5px 0;
+    }
+  
+    strong {
+      color: #222;
+    }
+  }
+  
+  hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #eee;
+  }
+  
+  /* ================= TOTAL ================= */
+  .total {
+    font-size: 20px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+  
+    span {
+      color: #6a1b9a;
+      font-size: 22px;
+    }
+  }
+  
+  /* ================= PAYMENT BUTTONS ================= */
+  .payment-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* ================= PAYPAL BUTTON ================= */
+  .paypal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  
+    background: #ffc439;
+    color: #111;
+    font-weight: 700;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  
+    box-shadow: 0 4px 12px rgba(255, 196, 57, 0.3);
+    transition: all 0.25s ease;
+  
+    img {
+      width: 22px;
+    }
+  
+    &:hover {
+      transform: translateY(-2px);
+      background: #ffb800;
+    }
+  }
+  
+  /* ================= STRIPE BUTTON ================= */
+  .stripe-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  
+    background: linear-gradient(135deg, #635bff, #8a63ff);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  
+    box-shadow: 0 4px 12px rgba(99, 91, 255, 0.3);
+    transition: all 0.25s ease;
+  
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 91, 255, 0.4);
+    }
+  }
+  
+  /* Stripe fake logo */
+  .stripe-logo {
+    width: 22px;
+    height: 22px;
+    background: white;
+    color: #635bff;
+    border-radius: 4px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* ================= WARNING ================= */
+  .warning {
+    margin-top: 15px;
+    text-align: center;
+    color: #b00020;
+    font-weight: 500;
+  }
+  
+  /* ================= LOADING ================= */
+  .loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+  }

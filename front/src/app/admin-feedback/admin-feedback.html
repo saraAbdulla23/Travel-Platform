@@ -1,0 +1,70 @@
+<div class="admin-feedback">
+
+    <h2>📊 Admin Feedback Dashboard</h2>
+  
+    <!-- SUMMARY -->
+    <div class="summary-box">
+  
+      <div class="card">
+        ⭐ Average Rating:
+        <b>{{ getAverageRating() | number:'1.1-2' }}</b>
+      </div>
+  
+      <div class="card">
+        📝 Total Feedbacks:
+        <b>{{ feedbacks.length }}</b>
+      </div>
+  
+    </div>
+  
+    <!-- LOADING -->
+    <p *ngIf="loading">Loading feedback data...</p>
+  
+    <!-- TABLE -->
+    <table class="feedback-table" *ngIf="!loading">
+  
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Travel</th>
+          <th>Destination</th>
+          <th>Rating</th>
+          <th>Comment</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+  
+        <tr *ngFor="let f of feedbacks">
+  
+          <td>{{ f.id }}</td>
+  
+          <td>{{ f.userId }}</td>
+  
+          <td>Travel #{{ f.travelId }}</td>
+  
+          <!-- FIXED SAFE DISPLAY -->
+          <td>
+            {{ f.travel?.destinations?.join(', ')
+               || f.travel?.location
+               || f.travel?.name
+               || 'Unknown' }}
+          </td>
+  
+          <td class="rating">
+            {{ getStar(f.rating) }} ({{ f.rating }})
+          </td>
+  
+          <td>{{ f.comment }}</td>
+  
+          <td>{{ f.createdAt | date:'short' }}</td>
+  
+        </tr>
+  
+      </tbody>
+  
+    </table>
+  
+  </div>

@@ -1,0 +1,99 @@
+<div class="dashboard-container">
+
+  <!-- 🔍 TOOLBAR -->
+  <div class="toolbar">
+
+    <mat-form-field appearance="outline" class="search-box">
+      <mat-label>Search travels</mat-label>
+
+      <input matInput
+             [(ngModel)]="searchText"
+             (input)="onSearchChange()"
+             [matAutocomplete]="auto" />
+
+      <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let option of suggestions"
+                    (click)="selectSuggestion(option)">
+          {{ option }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Location</mat-label>
+      <input matInput [(ngModel)]="locationFilter" (input)="applyFilters()" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Max Price</mat-label>
+      <input matInput type="number" [(ngModel)]="maxPrice" (input)="applyFilters()" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Min Days</mat-label>
+      <input matInput type="number" [(ngModel)]="minDuration" (input)="applyFilters()" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="resetFilters()">
+      Reset
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">Loading travels...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <!-- CARDS -->
+  <div class="travel-cards-wrapper">
+    <div class="travel-cards">
+
+      <mat-card *ngFor="let travel of filteredTravels" class="travel-card">
+
+        <mat-card-header>
+          <mat-card-title>
+            🌍 Trip to {{ travel.destinations?.length ? travel.destinations.join(', ') : 'Unknown Destination' }}
+          </mat-card-title>
+
+          <mat-card-subtitle>
+            📅 {{ travel.startDate }} → {{ travel.endDate }}
+            ({{ travel.duration }} days)
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+
+          <p><strong>📍 Location:</strong> {{ travel.location || 'N/A' }}</p>
+
+          <p><strong>🏨 Accommodation:</strong>
+            {{ travel.accommodation || 'N/A' }}
+          </p>
+
+          <p><strong>🚗 Transportation:</strong>
+            {{ travel.transportation || 'N/A' }}
+          </p>
+
+          <p><strong>🎯 Activities:</strong>
+            {{ travel.activities?.length ? travel.activities.join(', ') : 'Not specified' }}
+          </p>
+
+          <p><strong>💰 Price:</strong>
+            {{ travel.price || 0 }} USD
+          </p>
+
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary"
+                  (click)="goToCheckout(travel.id!)"
+                  [disabled]="(travel.capacity ?? 0) <= 0">
+            🚀 Book Now
+          </button>
+        </mat-card-actions>
+
+      </mat-card>
+
+    </div>
+  </div>
+
+</div>

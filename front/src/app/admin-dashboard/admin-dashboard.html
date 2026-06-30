@@ -1,0 +1,80 @@
+<div class="dashboard" *ngIf="!loading">
+
+    <!-- ================= OVERVIEW ================= -->
+    <div class="overview">
+  
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>{{ dashboard.totalUsers }}</p>
+      </div>
+  
+      <div class="card">
+        <h3>Managers</h3>
+        <p>{{ dashboard.totalManagers }}</p>
+      </div>
+  
+      <div class="card">
+        <h3>Travelers</h3>
+        <p>{{ dashboard.totalTravelers }}</p>
+      </div>
+  
+      <div class="card highlight">
+        <h3>Total Revenue</h3>
+        <p>${{ dashboard.totalRevenue | number:'1.0-0' }}</p>
+      </div>
+  
+    </div>
+  
+    <!-- ================= TOP MANAGERS ================= -->
+    <div class="section">
+  
+      <h2>🏆 Manager Performance Ranking</h2>
+  
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Manager</th>
+            <th>Income</th>
+            <th>Bookings</th>
+            <th>Travels</th>
+            <th>Avg Rating</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let m of managers; let i = index">
+  
+            <td class="rank">
+              {{ getRankLabel(i) }}
+            </td>
+  
+            <td>{{ m.name }}</td>
+  
+            <td>${{ m.totalIncome | number:'1.0-0' }}</td>
+  
+            <td>{{ m.totalBookings }}</td>
+  
+            <td>{{ m.totalTravels }}</td>
+  
+            <td>
+              ⭐ {{ m.averageRating | number:'1.1-2' }}
+            </td>
+  
+            <td class="score">
+              {{ m.performanceScore | number:'1.0-0' }}
+            </td>
+  
+          </tr>
+        </tbody>
+      </table>
+  
+    </div>
+  
+  </div>
+  
+  <!-- ================= LOADING ================= -->
+  <div *ngIf="loading" class="loading">
+    Loading dashboard...
+  </div>

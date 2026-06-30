@@ -1,0 +1,37 @@
+.admin-feedback {
+    padding: 20px;
+  }
+  
+  .summary-box {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .card {
+    background: #1f2937;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+  
+  .feedback-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .feedback-table th,
+  .feedback-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+  }
+  
+  .feedback-table th {
+    background: #f3f4f6;
+  }
+  
+  .rating {
+    color: #fbbf24;
+    font-weight: bold;
+  }

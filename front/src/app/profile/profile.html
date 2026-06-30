@@ -1,0 +1,28 @@
+<div class="profile-container">
+    <h2>Profile</h2>
+  
+    <div *ngIf="user">
+      <!-- Display / Edit Profile -->
+      <div *ngIf="!editing">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <button (click)="editing = true">Edit</button>
+        <button (click)="deleteAccount()" class="delete-btn">Delete Account</button>
+      </div>
+  
+      <div *ngIf="editing">
+        <label>
+          Name:
+          <input [(ngModel)]="updatedName" />
+        </label>
+        <label>
+          Email:
+          <input [(ngModel)]="updatedEmail" />
+        </label>
+        <button (click)="saveProfile()">Save</button>
+        <button (click)="editing = false">Cancel</button>
+      </div>
+    </div>
+  
+    <div *ngIf="message" class="message">{{ message }}</div>
+  </div>
